@@ -1,0 +1,601 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="UTF-8" />
+  <meta http-equiv="Content-Type" content="text/html; charset=utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>إلى حلولتي | شهر معاكِ</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Amiri:ital,wght@0,400;0,700;1,400&family=Cairo:wght@400;600;700&display=swap" rel="stylesheet">
+  <style>
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+      -webkit-tap-highlight-color: transparent;
+    }
+
+    :root {
+      --bg-cream: #fdf6f0;
+      --bg-blush: #f9e8e2;
+      --card-white: #fffdfb;
+      --rose-deep: #b83b5e;
+      --rose-soft: #e06d88;
+      --rose-light: #f6cbd4;
+      --text-dark: #3a2329;
+      --text-muted: #7c5862;
+      --shadow-soft: 0 18px 45px rgba(130, 52, 74, 0.12);
+    }
+
+    body {
+      min-height: 100dvh;
+      background: radial-gradient(circle at top, #fffaf6 0%, var(--bg-cream) 55%, var(--bg-blush) 100%);
+      font-family: 'Cairo', sans-serif;
+      color: var(--text-dark);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 20px;
+      overflow-x: hidden;
+      position: relative;
+    }
+
+    .floating-hearts {
+      position: fixed;
+      inset: 0;
+      pointer-events: none;
+      overflow: hidden;
+      z-index: 0;
+    }
+
+    .bg-heart {
+      position: absolute;
+      bottom: -40px;
+      color: rgba(224, 109, 136, 0.18);
+      animation: floatUp linear infinite;
+      user-select: none;
+    }
+
+    @keyframes floatUp {
+      0% {
+        transform: translateY(0) scale(0.85) rotate(0deg);
+        opacity: 0;
+      }
+      15% {
+        opacity: 0.9;
+      }
+      85% {
+        opacity: 0.8;
+      }
+      100% {
+        transform: translateY(-110dvh) scale(1.15) rotate(18deg);
+        opacity: 0;
+      }
+    }
+
+    .stage {
+      width: 100%;
+      max-width: 440px;
+      position: relative;
+      z-index: 1;
+    }
+
+    .envelope-screen {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      text-align: center;
+      transition: opacity 0.45s ease, transform 0.45s ease;
+    }
+
+    .envelope-screen.hidden {
+      opacity: 0;
+      transform: translateY(-16px) scale(0.96);
+      pointer-events: none;
+      position: absolute;
+      inset: 0;
+    }
+
+    .month-badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      background: rgba(255, 255, 255, 0.85);
+      border: 1px solid var(--rose-light);
+      color: var(--rose-deep);
+      font-size: 0.85rem;
+      font-weight: 600;
+      padding: 6px 14px;
+      border-radius: 999px;
+      margin-bottom: 18px;
+      box-shadow: 0 6px 18px rgba(184, 59, 94, 0.08);
+    }
+
+    .envelope-card {
+      width: 100%;
+      background: linear-gradient(165deg, #fffdfb 0%, #fceef0 100%);
+      border: 1.5px solid #f2cfd7;
+      border-radius: 26px;
+      padding: 36px 24px 32px;
+      box-shadow: var(--shadow-soft);
+      cursor: pointer;
+      position: relative;
+      transition: transform 0.28s ease, box-shadow 0.28s ease;
+    }
+
+    .envelope-card:hover {
+      transform: translateY(-4px);
+      box-shadow: 0 24px 52px rgba(130, 52, 74, 0.17);
+    }
+
+    .envelope-flap {
+      width: 84px;
+      height: 84px;
+      margin: 0 auto 14px;
+      border-radius: 50%;
+      background: linear-gradient(135deg, var(--rose-soft), var(--rose-deep));
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      color: #fff;
+      font-size: 2.3rem;
+      box-shadow: 0 12px 26px rgba(184, 59, 94, 0.28);
+      animation: pulseHeart 2.2s ease-in-out infinite;
+    }
+
+    @keyframes pulseHeart {
+      0%, 100% {
+        transform: scale(1);
+      }
+      50% {
+        transform: scale(1.08);
+      }
+    }
+
+    .envelope-to {
+      font-family: 'Amiri', serif;
+      font-size: 1.95rem;
+      font-weight: 700;
+      color: var(--rose-deep);
+      margin-bottom: 8px;
+      line-height: 1.3;
+    }
+
+    .envelope-hint {
+      font-size: 0.92rem;
+      color: var(--text-muted);
+      margin-top: 6px;
+    }
+
+    .letter-screen,
+    .question-screen,
+    .celebration-screen {
+      display: none;
+      opacity: 0;
+      transform: translateY(18px) scale(0.97);
+      transition: opacity 0.5s ease, transform 0.5s ease;
+    }
+
+    .letter-screen.active,
+    .question-screen.active,
+    .celebration-screen.active {
+      display: block;
+      opacity: 1;
+      transform: translateY(0) scale(1);
+    }
+
+    .paper-card {
+      background: var(--card-white);
+      border: 1px solid #f3d7de;
+      border-radius: 26px;
+      padding: 28px 24px;
+      box-shadow: var(--shadow-soft);
+      position: relative;
+    }
+
+    .paper-header {
+      text-align: center;
+      border-bottom: 1px dashed #edd0d7;
+      padding-bottom: 14px;
+      margin-bottom: 18px;
+    }
+
+    .paper-title {
+      font-family: 'Amiri', serif;
+      font-size: 1.75rem;
+      font-weight: 700;
+      color: var(--rose-deep);
+    }
+
+    .paper-sub {
+      font-size: 0.85rem;
+      color: var(--text-muted);
+      margin-top: 2px;
+    }
+
+    .letter-body {
+      font-family: 'Amiri', serif;
+      font-size: 1.32rem;
+      line-height: 1.85;
+      color: var(--text-dark);
+      text-align: center;
+    }
+
+    .secret-note {
+      margin-top: 16px;
+      background: #fff4f6;
+      border: 1px solid #f7cdd6;
+      border-radius: 16px;
+      padding: 14px 16px;
+      font-family: 'Cairo', sans-serif;
+      font-size: 0.95rem;
+      line-height: 1.7;
+      color: var(--rose-deep);
+      text-align: center;
+      display: none;
+      animation: fadeSlide 0.35s ease;
+    }
+
+    .secret-note.show {
+      display: block;
+    }
+
+    @keyframes fadeSlide {
+      from {
+        opacity: 0;
+        transform: translateY(6px);
+      }
+      to {
+        opacity: 1;
+        transform: translateY(0);
+      }
+    }
+
+    .actions-stack {
+      margin-top: 22px;
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+    }
+
+    .btn-soft {
+      width: 100%;
+      padding: 12px 18px;
+      border-radius: 16px;
+      border: 1.5px solid var(--rose-light);
+      background: #fff8fa;
+      color: var(--rose-deep);
+      font-family: 'Cairo', sans-serif;
+      font-size: 0.95rem;
+      font-weight: 600;
+      cursor: pointer;
+      transition: all 0.22s ease;
+    }
+
+    .btn-soft:hover {
+      background: #ffeef2;
+      border-color: var(--rose-soft);
+    }
+
+    .btn-primary {
+      width: 100%;
+      padding: 13px 20px;
+      border-radius: 16px;
+      border: none;
+      background: linear-gradient(135deg, var(--rose-soft), var(--rose-deep));
+      color: #fff;
+      font-family: 'Cairo', sans-serif;
+      font-size: 1rem;
+      font-weight: 700;
+      cursor: pointer;
+      box-shadow: 0 10px 24px rgba(184, 59, 94, 0.25);
+      transition: transform 0.2s ease, box-shadow 0.2s ease;
+    }
+
+    .btn-primary:hover {
+      transform: translateY(-2px);
+      box-shadow: 0 14px 28px rgba(184, 59, 94, 0.32);
+    }
+
+    .question-card {
+      background: var(--card-white);
+      border: 1px solid #f3d7de;
+      border-radius: 26px;
+      padding: 34px 22px;
+      box-shadow: var(--shadow-soft);
+      text-align: center;
+      min-height: 330px;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      position: relative;
+      overflow: hidden;
+    }
+
+    .question-heading {
+      font-size: 1.75rem;
+      font-weight: 700;
+      color: var(--rose-deep);
+      margin-bottom: 8px;
+      direction: ltr;
+    }
+
+    .question-caption {
+      font-size: 0.92rem;
+      color: var(--text-muted);
+    }
+
+    .choice-arena {
+      position: relative;
+      width: 100%;
+      min-height: 175px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 14px;
+      flex-wrap: wrap;
+      margin-top: 20px;
+    }
+
+    #yesBtn {
+      border: none;
+      border-radius: 18px;
+      background: linear-gradient(135deg, #e76f8b, var(--rose-deep));
+      color: #fff;
+      font-family: 'Cairo', sans-serif;
+      font-weight: 700;
+      padding: 13px 28px;
+      font-size: 1.05rem;
+      cursor: pointer;
+      box-shadow: 0 10px 24px rgba(184, 59, 94, 0.28);
+      transition: transform 0.25s cubic-bezier(0.34, 1.56, 0.64, 1), padding 0.25s ease, font-size 0.25s ease;
+      z-index: 2;
+    }
+
+    #yesBtn:hover {
+      filter: brightness(1.04);
+    }
+
+    #noBtn {
+      border: 1.5px solid #e5b8c3;
+      border-radius: 16px;
+      background: #fff;
+      color: var(--text-muted);
+      font-family: 'Cairo', sans-serif;
+      font-weight: 600;
+      padding: 12px 22px;
+      font-size: 0.98rem;
+      cursor: pointer;
+      transition: transform 0.2s ease, opacity 0.25s ease, font-size 0.2s ease, padding 0.2s ease;
+      z-index: 3;
+      user-select: none;
+    }
+
+    #noBtn.gone {
+      opacity: 0;
+      pointer-events: none;
+      transform: scale(0) !important;
+    }
+
+    .celebration-card {
+      background: var(--card-white);
+      border: 1px solid #f3d7de;
+      border-radius: 26px;
+      padding: 36px 24px;
+      box-shadow: var(--shadow-soft);
+      text-align: center;
+    }
+
+    .big-heart {
+      font-size: 3.5rem;
+      margin-bottom: 12px;
+      animation: pulseHeart 1.5s ease-in-out infinite;
+    }
+
+    .celebration-title {
+      font-family: 'Amiri', serif;
+      font-size: 2rem;
+      font-weight: 700;
+      color: var(--rose-deep);
+      margin-bottom: 10px;
+    }
+
+    .celebration-text {
+      font-size: 1rem;
+      line-height: 1.8;
+      color: var(--text-dark);
+    }
+  </style>
+</head>
+<body>
+  <div class="floating-hearts" id="floatingHearts"></div>
+
+  <main class="stage">
+    <section class="envelope-screen" id="envelopeScreen">
+      <div class="month-badge">
+        <span class="heart-icon"></span>
+        <span>أول شهر مع بعض</span>
+      </div>
+
+      <div class="envelope-card" id="openEnvelopeBtn" role="button" tabindex="0" aria-label="افتح الجواب">
+        <div class="envelope-flap heart-icon"></div>
+        <div class="envelope-to">إلى حلولتي <span class="heart-icon"></span></div>
+        <p class="envelope-hint">دوسي هنا وافتحي الجواب</p>
+      </div>
+    </section>
+
+    <section class="letter-screen" id="letterScreen">
+      <div class="paper-card">
+        <div class="paper-header">
+          <h1 class="paper-title">شهر كامل معاكِ يا حلولتي</h1>
+          <p class="paper-sub">أحلى شهر عدّى عليا</p>
+        </div>
+
+        <div class="letter-body">
+          <p>
+            عدّى شهر كامل وأنا مش مصدّق قد إيه وجودك في يومي فرّق معايا وخلّى كل حاجة بسيطة أحلى وأهدى. شكراً إنك معايا وبتكملي أيامي بضحكتك ووجودك.
+          </p>
+        </div>
+
+        <div class="secret-note" id="secretNote">
+          بس حبيت أقولك إنك من أكتر الحاجات الحلوة اللي حصلتلي في الفترة دي، ووجودك لوحده بيطمني.
+        </div>
+
+        <div class="actions-stack">
+          <button type="button" class="btn-soft" id="secretBtn">دوسي هنا.. رسالة صغيرة</button>
+          <button type="button" class="btn-primary" id="toQuestionBtn">لسه فيه سؤال أخير..</button>
+        </div>
+      </div>
+    </section>
+
+    <section class="question-screen" id="questionScreen">
+      <div class="question-card" id="questionCard">
+        <div>
+          <h2 class="question-heading">You love me? <span class="heart-icon"></span></h2>
+          <p class="question-caption">اختاري براحتك.. بس الإجابة معروفة</p>
+        </div>
+
+        <div class="choice-arena" id="choiceArena">
+          <button type="button" id="yesBtn">Yes <span class="heart-icon"></span></button>
+          <button type="button" id="noBtn">No</button>
+        </div>
+      </div>
+    </section>
+
+    <section class="celebration-screen" id="celebrationScreen">
+      <div class="celebration-card">
+        <div class="big-heart heart-icon"></div>
+        <h2 class="celebration-title">كنت عارف! وأنا بحبك أكتر بكتير <span class="heart-icon"></span></h2>
+        <p class="celebration-text">
+          كل شهر وإنتِ معايا يا حلولتي، ويا رب دايماً سوا في راحة وحب.
+        </p>
+      </div>
+    </section>
+  </main>
+
+  <script>
+    const redHeart = '\u2764\uFE0F';
+    const pinkHeart = '\uD83E\uDE77';
+    const whiteHeart = '\uD83E\uDD0D';
+    const twoHearts = '\uD83D\uDC95';
+
+    document.querySelectorAll('.heart-icon').forEach((el) => {
+      el.textContent = redHeart;
+    });
+
+    const floatingHeartsContainer = document.getElementById('floatingHearts');
+    const heartSymbols = [redHeart, pinkHeart, whiteHeart, twoHearts];
+    for (let i = 0; i < 14; i++) {
+      const span = document.createElement('span');
+      span.className = 'bg-heart';
+      span.textContent = heartSymbols[i % heartSymbols.length];
+      span.style.left = `${(i * 7.5) % 100}%`;
+      span.style.fontSize = `${14 + (i % 4) * 5}px`;
+      span.style.animationDuration = `${9 + (i % 5) * 2.5}s`;
+      span.style.animationDelay = `${(i % 6) * 1.4}s`;
+      floatingHeartsContainer.appendChild(span);
+    }
+
+    const envelopeScreen = document.getElementById('envelopeScreen');
+    const letterScreen = document.getElementById('letterScreen');
+    const questionScreen = document.getElementById('questionScreen');
+    const celebrationScreen = document.getElementById('celebrationScreen');
+
+    const openEnvelopeBtn = document.getElementById('openEnvelopeBtn');
+    const secretBtn = document.getElementById('secretBtn');
+    const secretNote = document.getElementById('secretNote');
+    const toQuestionBtn = document.getElementById('toQuestionBtn');
+
+    const yesBtn = document.getElementById('yesBtn');
+    const noBtn = document.getElementById('noBtn');
+    const choiceArena = document.getElementById('choiceArena');
+
+    openEnvelopeBtn.addEventListener('click', () => {
+      envelopeScreen.classList.add('hidden');
+      setTimeout(() => {
+        envelopeScreen.style.display = 'none';
+        letterScreen.style.display = 'block';
+        requestAnimationFrame(() => {
+          letterScreen.classList.add('active');
+        });
+      }, 280);
+    });
+
+    secretBtn.addEventListener('click', () => {
+      secretNote.classList.toggle('show');
+      secretBtn.textContent = secretNote.classList.contains('show')
+        ? 'اقفلي الرسالة الصغيرة'
+        : 'دوسي هنا.. رسالة صغيرة';
+    });
+
+    toQuestionBtn.addEventListener('click', () => {
+      letterScreen.classList.remove('active');
+      setTimeout(() => {
+        letterScreen.style.display = 'none';
+        questionScreen.style.display = 'block';
+        requestAnimationFrame(() => {
+          questionScreen.classList.add('active');
+        });
+      }, 260);
+    });
+
+    let dodgeCount = 0;
+    const maxDodges = 6;
+    const noLabels = ['No', 'متأكدة؟', 'جرّبي تاني', 'مش هينفع', 'طب فكري', 'اختفى خلاص'];
+
+    function moveAndShrinkNo() {
+      if (dodgeCount >= maxDodges) return;
+
+      dodgeCount += 1;
+
+      const yesScale = 1 + dodgeCount * 0.14;
+      yesBtn.style.transform = `scale(${yesScale})`;
+
+      if (dodgeCount >= maxDodges) {
+        noBtn.textContent = noLabels[noLabels.length - 1];
+        noBtn.classList.add('gone');
+        return;
+      }
+
+      noBtn.textContent = noLabels[Math.min(dodgeCount, noLabels.length - 2)];
+      noBtn.style.position = 'absolute';
+
+      const scale = Math.max(0.45, 1 - dodgeCount * 0.1);
+      const arenaRect = choiceArena.getBoundingClientRect();
+      const btnRect = noBtn.getBoundingClientRect();
+
+      const maxX = Math.max(10, arenaRect.width - btnRect.width - 12);
+      const maxY = Math.max(10, arenaRect.height - btnRect.height - 12);
+
+      const randomX = Math.floor(Math.random() * maxX);
+      const randomY = Math.floor(Math.random() * maxY);
+
+      noBtn.style.left = `${randomX}px`;
+      noBtn.style.top = `${randomY}px`;
+      noBtn.style.transform = `scale(${scale})`;
+    }
+
+    noBtn.addEventListener('mouseenter', moveAndShrinkNo);
+    noBtn.addEventListener('touchstart', (e) => {
+      e.preventDefault();
+      moveAndShrinkNo();
+    }, { passive: false });
+    noBtn.addEventListener('click', (e) => {
+      e.preventDefault();
+      moveAndShrinkNo();
+    });
+
+    yesBtn.addEventListener('click', () => {
+      questionScreen.classList.remove('active');
+      setTimeout(() => {
+        questionScreen.style.display = 'none';
+        celebrationScreen.style.display = 'block';
+        requestAnimationFrame(() => {
+          celebrationScreen.classList.add('active');
+        });
+      }, 260);
+    });
+  </script>
+</body>
+</html>
